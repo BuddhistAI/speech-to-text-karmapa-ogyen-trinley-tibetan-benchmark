@@ -1,4 +1,4 @@
-"""Make the BuddhistAI platform upload files from data/v1/test.jsonl and audio/.
+"""Make the BuddhistAI platform upload files from private/test.jsonl and audio/.
 
 python3 scripts/make_upload.py
 
@@ -8,9 +8,10 @@ import json, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-items = [json.loads(l) for l in (ROOT / "data/v1/test.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+test = ROOT / "private/test.jsonl"
+items = [json.loads(l) for l in test.read_text(encoding="utf-8").splitlines() if l.strip()] if test.exists() else []
 if not items:
-    sys.exit("No checked transcripts yet: data/v1/test.jsonl is empty.")
+    sys.exit("No checked transcripts yet: run scripts/import_sheet.py and scripts/build_test.py first.")
 missing = [i["input"] for i in items if not (ROOT / i["input"]).is_file()]
 if missing:
     sys.exit("Missing audio, run scripts/get_audio.py: " + ", ".join(missing))

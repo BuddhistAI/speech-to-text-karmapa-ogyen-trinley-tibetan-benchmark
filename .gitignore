@@ -2,4 +2,5 @@ audio/
 predictions.jsonl
 scores.json
 dist/
+private/
 Transcriber sheet - *.xlsx

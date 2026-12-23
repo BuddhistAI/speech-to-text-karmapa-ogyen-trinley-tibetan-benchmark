@@ -27,9 +27,9 @@ It is **not ready to use**: 40 clips are cut, but nothing is transcribed.
 
 - `review/sources.jsonl`: 60 videos (54.0 hours). 40 have a clip (`status`: "clip chosen"). The other 20 are candidates.
 - `review/clips.jsonl`: 40 clips, 22 to 29 seconds each, 16.9 minutes in total, one per video.
-- `review/transcripts.tsv`: one row per clip. No transcripts yet.
+- `review/transcripts.tsv`: blank template, one row per clip. No transcripts yet.
 - `Transcriber sheet.xlsx`: the same clips in a spreadsheet, with links to the audio and transcription rules.
-- `data/v1/test.jsonl`: one item per checked clip. Empty for now.
+- `data/v1/test.jsonl`: empty on purpose. The answers are kept private.
 - The audio is not in this repo. `python3 scripts/get_audio.py` builds `audio/` from YouTube.
 
 ## Coverage
@@ -148,9 +148,9 @@ python3 scripts/build_test.py
 python3 scripts/check.py
 ```
 
-You can fill in `setting` and `audio_quality` in `review/transcripts.tsv`. They are optional.
+The scripts write the answers to `private/`, which git ignores.
 
-**Before you publish:** `review/transcripts.tsv` and `data/v1/test.jsonl` will contain the answers. If they are public, a system can learn them. To keep the test private, do not commit these two files after they are filled in.
+**The transcripts are not published while this test is in use.** If they were public, a system could learn them and its score would mean less. Never commit them here. `scripts/check.py` fails if a public file contains answers.
 
 ## Create the benchmark on the BuddhistAI platform
 
@@ -159,7 +159,7 @@ You can fill in `setting` and `audio_quality` in `review/transcripts.tsv`. They 
 ## Compare systems
 
 ```bash
-python3 scorer/score.py --data data/v1/test.jsonl --predictions predictions.jsonl > scores.json
+python3 scorer/score.py --data private/test.jsonl --predictions predictions.jsonl > scores.json
 python3 scorer/compare.py systems/*.jsonl
 ```
 
