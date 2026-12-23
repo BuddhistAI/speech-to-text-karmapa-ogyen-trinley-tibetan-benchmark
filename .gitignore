@@ -1,4 +1,3 @@
-audio/
 predictions.jsonl
 scores.json
 dist/

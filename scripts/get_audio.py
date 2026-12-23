@@ -1,6 +1,6 @@
 """Rebuild audio/<id>.flac from review/clips.jsonl. Needs yt-dlp and ffmpeg.
 
-The audio is not stored in this repo: it belongs to the people who made the videos.
+Clips that are already in audio/ are kept. The audio belongs to the people who made the videos.
 """
 import json, subprocess, tempfile
 from pathlib import Path

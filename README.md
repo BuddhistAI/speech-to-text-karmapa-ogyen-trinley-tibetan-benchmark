@@ -30,7 +30,7 @@ It is **not ready to use**: 40 clips are cut, but nothing is transcribed.
 - `review/transcripts.tsv`: blank template, one row per clip. No transcripts yet.
 - `Transcriber sheet.xlsx`: the same clips in a spreadsheet, with links to the audio and transcription rules.
 - `data/v1/test.jsonl`: empty on purpose. The answers are kept private.
-- The audio is not in this repo. `python3 scripts/get_audio.py` builds `audio/` from YouTube.
+- `audio/`: the 40 clips, 16 kHz mono FLAC. `python3 scripts/get_audio.py` can rebuild a missing clip from YouTube.
 
 ## Coverage
 
@@ -60,7 +60,7 @@ The long-term target is about 150 kept clips (50 minutes). Next, add questions a
 
 Videos with a clip come from the Karmapa's own channel.
 The candidates were found by searching YouTube on 23 December 2026 and filtering titles and channel names by script. Nobody has watched them yet, so some may contain another speaker, chanting, a translation or another language.
-The videos belong to their publishers. Ask the publishers before sharing audio.
+The videos belong to their publishers and do not state an open license. See [License and credit](#license-and-credit) before you reuse the audio.
 
 ### With a clip
 
@@ -134,7 +134,7 @@ The videos belong to their publishers. Ask the publishers before sharing audio.
 
 ## Transcribe and check
 
-1. If `audio/` is empty, run `scripts/get_audio.py`.
+1. Download this repo with its `audio/` folder, so that the Play links in the sheet work.
 2. Agree on the transcription rules in the first tab of `Transcriber sheet.xlsx`. They are proposals.
 3. Save a copy named `Transcriber sheet - filled.xlsx` in this folder. Git ignores files with names like this.
 4. A fluent Tibetan speaker types what is said. Keep repeated words. Do not correct the grammar. Do not start from a machine transcript: this favors the system that made it.
@@ -167,4 +167,4 @@ python3 scorer/compare.py systems/*.jsonl
 
 ## License and credit
 
-MIT for the code and lists in this repo. The videos and their audio keep their own rights. Transcribers and reviewers: none yet.
+MIT for the code and lists in this repo. **The MIT license does not cover the audio.** The clips in `audio/` are short excerpts from public videos, shared here to test speech-to-text systems. The rights stay with their owners. If you own the rights to a clip and want it removed, open an issue in this repo. Transcribers and reviewers: none yet.
