@@ -1,0 +1,5 @@
+audio/
+predictions.jsonl
+scores.json
+dist/
+Transcriber sheet - *.xlsx
